@@ -8,7 +8,7 @@
 \usepackage{array}
 \usepackage{float}
 \setlength{\emergencystretch}{3em}
-\DeclareRobustCommand{\ckappa}{\ensuremath{\kappa}}
+\DeclareRobustCommand{\ckappa}{$\kappa$}
 \usepackage[hidelinks]{hyperref}
 \usepackage{placeins}
 \newcommand{\code}[1]{\mbox{\texttt{#1}}}
@@ -380,10 +380,10 @@ Both output lines differ after the same newline normalization.
 \begin{table}[htbp]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{0pt}
+\setlength{\tabcolsep}{5pt}
 \caption{Fixture outcome matrix. C is compile rejection, R is a non-zero runtime exit, D is a clean divergent stdout, M is a clean match, and a dash means the arm did not run.}
 \label{tab:matrix}
-\begin{tabular}{@{}l*{11}{@{\hspace{4pt}}c}@{}}
+\begin{tabular}{@{}l*{11}{c}@{}}
 \toprule
 Fixture & B0 & B1 & B2 & B3 & A1 & A2 & A3 & A4 & A5 & B3-v2 & B3-v3 \\
 \midrule
@@ -589,6 +589,7 @@ A tool that always requests human review can pass that check and still be a poor
 Reading \code{reviewConfidence} as a probability of agreement is an interpretation imposed by the loss, not a property the implementation states.
 This remains a case study of one engine, one model, and these fixtures.
 
+\FloatBarrier
 \FloatBarrier
 \section{Conclusion and Reproducibility}
 \subsection{Conclusion}
