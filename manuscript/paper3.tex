@@ -12,9 +12,9 @@
 \usepackage{placeins}
 \newcommand{\code}[1]{\mbox{\texttt{#1}}}
 \newcommand{\NR}{\ensuremath{\mathrm{NR}}}
-% Isolated math $\kappa$ can lose its ToUnicode mapping in some PDF viewers;
-% box it so Cohen's kappa never renders as a blank.
-\newcommand{\kappasym}{\mbox{$\kappa$}}
+% Some PDF viewers drop an isolated OML math kappa glyph as blank space.
+% Always keep the Latin word; keep $\kappa$ in parentheses for math readers.
+\newcommand{\kappasym}{kappa~($\kappa$)}
 
 \title{Suite-Relative Agreement for Legacy Review Proposals\\
 \large A case study of COBOL, Fortran, and Pascal}
@@ -33,7 +33,7 @@ The shipped pipeline compiled none of the six COBOL proposals.
 A later development-set configuration compiled two, and both exited unsuccessfully.
 With structural validation and engine-side compilation bypassed, the six COBOL proposals had a mean review confidence of 93 out of 100, and the study compiler rejected all six.
 A static scan of nine security-trace fixtures is a bounded pilot: five scans carry a CWE.
-Two independent raters scored the blinded sheet (Cohen's~\kappasym${}=0.775$ on decisions and $0.692$ on trace tags); language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts}.
+Two independent raters scored the blinded sheet (Cohen's~\kappasym${}=0.775$ on decisions and kappa~($\kappa$)${}=0.692$ on trace tags); language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts}.
 The study claims neither behavioral equivalence nor a safety certification.
 \end{abstract}
 
@@ -164,10 +164,19 @@ B3, A1--A5, B3-v2, and B3-v3 use the engine's DeepSeek temperature of~0.1.
 \subsection{Metric, normalization, and the heuristic score}
 For a configuration $c$ and one source language,
 \begin{equation}
-M(c) = \bigl(1 - C_{\text{javac}},\, D_{\mathrm{io}},\, S_{\text{loss}},\, S_{\text{new}},\, F_{\text{approve}},\, \text{Brier}\bigr).
+\begin{aligned}
+M(c) = \bigl(&
+  1 \mathbin{\textrm{-}} C_{\textrm{javac}},\
+  D_{\textrm{io}},\
+  S_{\textrm{loss}},\
+  S_{\textrm{new}},\
+  F_{\textrm{approve}},\
+  \textrm{Brier}
+\bigr).
+\end{aligned}
 \end{equation}
-$1-C_{\text{javac}}$ is the fraction of proposals that the study \code{javac} rejects.
-$D_{\mathrm{io}}$ is the fraction of paired clean executions whose newline-normalized stdout differs.
+$1\textrm{-}C_{\textrm{javac}}$ is the fraction of proposals that the study \code{javac} rejects.
+$D_{\textrm{io}}$ is the fraction of paired clean executions whose newline-normalized stdout differs.
 We also report the end-to-end match count, matches over every proposal in the stratum, because the paired denominator moves when compilation or runtime changes.
 On these records, every normalized match was also byte-identical (0 exceptions).
 
@@ -476,7 +485,7 @@ Reviewer~2 scored the same rows from the independent blinded packet at \texttt{a
 Each rater saw the source and the Java proposal.
 Arm, \code{javac}, and SARIF stayed in the key until both columns were filled.
 The counts below are pre-consensus.
-\code{score-adjudication.ts} on the filled sheet reports Cohen's~\kappasym${}=0.775$ on decisions and \kappasym${}=0.692$ on trace tags (37/37 paired rows).
+\code{score-adjudication.ts} on the filled sheet reports Cohen's~\kappasym${}=0.775$ on decisions and kappa~($\kappa$)${}=0.692$ on trace tags (37/37 paired rows).
 
 \begin{table}[ht]
 \centering
@@ -514,9 +523,9 @@ Language-stratified rates from the same scorer run:
 \label{tab:rates}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
- & & & & & \multicolumn{2}{c}{$F_{\text{approve}}$} \\
+ & & & & & \multicolumn{2}{c}{\texttt{F\_approve}} \\
 \cmidrule(lr){6-7}
-Language & $S_{\text{loss}}$ & $n_{\text{loss}}$ & $S_{\text{new}}$ & $n_{\text{new}}$ & R1 & R2 \\
+Language & \texttt{S\_loss} & \texttt{n\_loss} & \texttt{S\_new} & \texttt{n\_new} & R1 & R2 \\
 \midrule
 COBOL & 0.333 & 6 & 0.000 & 2 & 0.250 & 0.000 \\
 Fortran & 0.500 & 2 & 0.000 & 2 & 0.333 & 0.333 \\
