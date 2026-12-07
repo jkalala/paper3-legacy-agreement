@@ -71,7 +71,7 @@ The executable corpus is the one pinned by `7521eea1` and `3b20014c`. L1 and L1b
 
 For a configuration $c$ and one source language,
 
-$$M(c) = (1-C_{\mathrm{javac}},\; D_{\mathrm{io}},\; S_{\mathrm{loss}},\; S_{\mathrm{new}},\; F_{\mathrm{approve}},\; \mathrm{Brier}).$$
+$$M(c) = (1 - C_{\mathrm{javac}},\, D_{\mathrm{io}},\, S_{\mathrm{loss}},\, S_{\mathrm{new}},\, F_{\mathrm{approve}},\, \mathrm{Brier}).$$
 
 $1-C_{\mathrm{javac}}$ is the fraction of proposals that the study `javac` rejects. $D_{\mathrm{io}}$ is the fraction of paired clean executions whose newline-normalized stdout differs. We also report the end-to-end match count, matches over every proposal in the stratum, because the paired denominator moves when compilation or runtime changes. On these records, every normalized match was also byte-identical (0 exceptions).
 
@@ -327,7 +327,7 @@ The pre-registered protocol is `benchmarks/paper3-legacy-migration/PROTOCOL.md`,
 | B3-v2 | `4f324fc3` | Development-set arm, not pooled with B3 |
 | B3-v3 | `03838d25` | COBOL prompt follow-up, not pooled with B3 or B3-v2 |
 | Reviewer 1 | `e1da1c43` | Single-rater labels |
-| Reviewer 2 + score | this archive | Two-rater sheet, `adjudication-score.json`, key released after both columns |
+| Reviewer 2 + score | `a50b1b3d` | Two-rater sheet, `adjudication-score.json`, key released after both columns |
 
 ## References
 

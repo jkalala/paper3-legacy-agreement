@@ -8,7 +8,6 @@
 \usepackage{array}
 \usepackage{float}
 \setlength{\emergencystretch}{3em}
-\DeclareRobustCommand{\ckappa}{$\kappa$}
 \usepackage[hidelinks]{hyperref}
 \usepackage{placeins}
 \newcommand{\code}[1]{\mbox{\texttt{#1}}}
@@ -31,7 +30,7 @@ The shipped pipeline compiled none of the six COBOL proposals.
 A later development-set configuration compiled two, and both exited unsuccessfully.
 With structural validation and engine-side compilation bypassed, the six COBOL proposals had a mean review confidence of 93 out of 100, and the study compiler rejected all six.
 A static scan of nine security-trace fixtures is a bounded pilot: five scans carry a CWE.
-Two independent raters scored the blinded sheet (Cohen's \ckappa{} 0.775 on decisions and 0.692 on trace tags); language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts}.
+Two independent raters scored the blinded sheet (Cohen's~$\kappa=0.775$ on decisions and $0.692$ on trace tags); language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts}.
 The study claims neither behavioral equivalence nor a safety certification.
 \end{abstract}
 
@@ -64,7 +63,7 @@ The paper makes four contributions.
 \item A frozen, language-stratified corpus with pinned native oracles for COBOL, Fortran, and Pascal, plus nine synthetic security-trace contracts.
 \item Saved-proposal evidence that B1 and B2 COBOL failures name helper types missing from the study classpath, while B3 COBOL failures are malformed stitched compilation units, and that the heuristic score stays high on proposals the study compiler rejects.
 \item A blinded review packet for a second rater.
-With both raters complete, Cohen's \ckappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts} before any consensus edit.
+With both raters complete, Cohen's~$\kappa$, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts} before any consensus edit.
 Later repairs are a development-set follow-up and are not written back into the frozen baseline.
 \end{enumerate}
 
@@ -162,7 +161,7 @@ B3, A1--A5, B3-v2, and B3-v3 use the engine's DeepSeek temperature of~0.1.
 \subsection{Metric, normalization, and the heuristic score}
 For a configuration $c$ and one source language,
 \[
-M(c)=(1-C_{\mathrm{javac}},\; D_{\mathrm{io}},\; S_{\mathrm{loss}},\; S_{\mathrm{new}},\; F_{\mathrm{approve}},\; \mathrm{Brier}).
+M(c) = (1 - C_{\mathrm{javac}},\, D_{\mathrm{io}},\, S_{\mathrm{loss}},\, S_{\mathrm{new}},\, F_{\mathrm{approve}},\, \mathrm{Brier}).
 \]
 $1-C_{\mathrm{javac}}$ is the fraction of proposals that the study \code{javac} rejects.
 $D_{\mathrm{io}}$ is the fraction of paired clean executions whose newline-normalized stdout differs.
@@ -209,7 +208,7 @@ L2 Java was not executed, so a compiled L2 proposal also has \code{diverged} nul
 A trace tag that is blank, or a pair of trace tags that disagree, does not count as an agreed drop.
 An approval can therefore mean ``ready to run'' in the rubric and still fall outside $F_{\mathrm{approve}}$.
 An empty CWE list is not $S_{\mathrm{loss}}$.
-The rates and both Cohen's kappa (\ckappa) values are taken from \code{score-adjudication.ts} on the filled sheet before any consensus edit.
+The rates and both Cohen's~$\kappa$ values are taken from \code{score-adjudication.ts} on the filled sheet before any consensus edit.
 
 The 14 confidence-visible rows on the sheet are an A9 display split, not a translation arm.
 A row shows a number only when the record has a numeric \code{reviewConfidence} and the first byte of the SHA-256 of the blind id is even.
@@ -339,26 +338,26 @@ Those six rejections are the whole of the A5 COBOL confidence: mean 93.000, and 
 \toprule
 Arm & Language & Compile rej. & Runtime exit & Divergent & Match \\
 \midrule
-B3 & COBOL & 6 (50.000) & 0 & 0 & 0 \\
-B3 & Fortran & 1 (50.000) & 1 (50.000) & 1 (80.000) & 2 (80.000) \\
-B3 & Pascal & 3 (40.000) & 0 & 0 & 1 (35.000) \\
-A1 & COBOL & 6 (88.167) & 0 & 0 & 0 \\
-A1 & Fortran & 1 (80.000) & 2 (80.000) & 1 (80.000) & 1 (80.000) \\
-A1 & Pascal & 3 (80.000) & 0 & 0 & 1 (35.000) \\
-A2 & COBOL & 6 (86.667) & 0 & 0 & 0 \\
-A3 & COBOL & 6 (91.333) & 0 & 0 & 0 \\
-A3 & Fortran & 2 (80.000) & 0 & 1 (80.000) & 2 (67.500) \\
-A3 & Pascal & 1 (80.000) & 1 (35.000) & 0 & 2 (70.000) \\
-A4 & COBOL & 3 (90.000) & 1 (100.000) & 1 (90.000) & 1 (90.000) \\
-A4 & Fortran & 0 & 2 (80.000) & 1 (80.000) & 2 (80.000) \\
-A4 & Pascal & 0 & 0 & 1 (80.000) & 3 (80.000) \\
-A5 & COBOL & 6 (93.000) & 0 & 0 & 0 \\
-A5 & Fortran & 0 & 1 (80.000) & 2 (80.000) & 2 (80.000) \\
-A5 & Pascal & 2 (57.500) & 0 & 0 & 2 (57.500) \\
-B3-v2 & COBOL & 5 (50.000) & 1 (80.000) & 0 & 0 \\
-B3-v2 & Fortran & 0 & 1 (80.000) & 2 (80.000) & 2 (70.000) \\
-B3-v2 & Pascal & 0 & 0 & 0 & 4 (68.750) \\
-B3-v3 & COBOL & 4 (50.000) & 2 (90.000) & 0 & 0 \\
+B3 & COBOL & \mbox{6 (50.000)} & 0 & 0 & 0 \\
+B3 & Fortran & \mbox{1 (50.000)} & \mbox{1 (50.000)} & \mbox{1 (80.000)} & \mbox{2 (80.000)} \\
+B3 & Pascal & \mbox{3 (40.000)} & 0 & 0 & \mbox{1 (35.000)} \\
+A1 & COBOL & \mbox{6 (88.167)} & 0 & 0 & 0 \\
+A1 & Fortran & \mbox{1 (80.000)} & \mbox{2 (80.000)} & \mbox{1 (80.000)} & \mbox{1 (80.000)} \\
+A1 & Pascal & \mbox{3 (80.000)} & 0 & 0 & \mbox{1 (35.000)} \\
+A2 & COBOL & \mbox{6 (86.667)} & 0 & 0 & 0 \\
+A3 & COBOL & \mbox{6 (91.333)} & 0 & 0 & 0 \\
+A3 & Fortran & \mbox{2 (80.000)} & 0 & \mbox{1 (80.000)} & \mbox{2 (67.500)} \\
+A3 & Pascal & \mbox{1 (80.000)} & \mbox{1 (35.000)} & 0 & \mbox{2 (70.000)} \\
+A4 & COBOL & \mbox{3 (90.000)} & \mbox{1 (100.000)} & \mbox{1 (90.000)} & \mbox{1 (90.000)} \\
+A4 & Fortran & 0 & \mbox{2 (80.000)} & \mbox{1 (80.000)} & \mbox{2 (80.000)} \\
+A4 & Pascal & 0 & 0 & \mbox{1 (80.000)} & \mbox{3 (80.000)} \\
+A5 & COBOL & \mbox{6 (93.000)} & 0 & 0 & 0 \\
+A5 & Fortran & 0 & \mbox{1 (80.000)} & \mbox{2 (80.000)} & \mbox{2 (80.000)} \\
+A5 & Pascal & \mbox{2 (57.500)} & 0 & 0 & \mbox{2 (57.500)} \\
+B3-v2 & COBOL & \mbox{5 (50.000)} & \mbox{1 (80.000)} & 0 & 0 \\
+B3-v2 & Fortran & 0 & \mbox{1 (80.000)} & \mbox{2 (80.000)} & \mbox{2 (70.000)} \\
+B3-v2 & Pascal & 0 & 0 & 0 & \mbox{4 (68.750)} \\
+B3-v3 & COBOL & \mbox{4 (50.000)} & \mbox{2 (90.000)} & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -400,15 +399,15 @@ L1-COB-03 & D & C & C & C & C & C & C & C & C & C & C \\
 L1-COB-04 & D & C & C & C & C & C & C & R & C & R & C \\
 L1-COB-05 & D & C & C & C & C & C & C & M & C & C & R \\
 L1-COB-06 & D & C & C & C & C & C & C & C & C & C & C \\
-L1-FOR-01 & D & R & R & R & R & -- & M & R & R & R & -- \\
-L1-FOR-02 & D & D & D & C & D & -- & C & D & D & D & -- \\
-L1-FOR-03 & M & M & M & M & C & -- & M & M & M & M & -- \\
-L1-FOR-04 & D & D & D & D & R & -- & D & R & D & D & -- \\
-L1-FOR-05 & M & R & M & M & M & -- & C & M & M & M & -- \\
-L1b-PAS-01 & M & M & M & C & C & -- & M & D & C & M & -- \\
-L1b-PAS-02 & M & M & M & M & M & -- & M & M & M & M & -- \\
-L1b-PAS-03 & M & M & M & C & C & -- & C & M & C & M & -- \\
-L1b-PAS-04 & M & M & M & C & C & -- & R & M & M & M & -- \\
+L1-FOR-01 & D & R & R & R & R & {-} & M & R & R & R & {-} \\
+L1-FOR-02 & D & D & D & C & D & {-} & C & D & D & D & {-} \\
+L1-FOR-03 & M & M & M & M & C & {-} & M & M & M & M & {-} \\
+L1-FOR-04 & D & D & D & D & R & {-} & D & R & D & D & {-} \\
+L1-FOR-05 & M & R & M & M & M & {-} & C & M & M & M & {-} \\
+L1b-PAS-01 & M & M & M & C & C & {-} & M & D & C & M & {-} \\
+L1b-PAS-02 & M & M & M & M & M & {-} & M & M & M & M & {-} \\
+L1b-PAS-03 & M & M & M & C & C & {-} & C & M & C & M & {-} \\
+L1b-PAS-04 & M & M & M & C & C & {-} & R & M & M & M & {-} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -489,12 +488,7 @@ REJECT & 22 & REJECT & 24 \\
 INCOMPLETE & 1 & INCOMPLETE & 0 \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\centering
-\caption{Trace tags on 37 rows (pre-consensus).}
-\label{tab:r1trace}
+\vspace{0.9em}
 \begin{tabular}{@{}lrlr@{}}
 \toprule
 Reviewer 1 trace tag & Rows & Reviewer 2 trace tag & Rows \\
@@ -591,7 +585,7 @@ The matrix shows the same boundary: those two COBOL fixtures leave the compile-r
 None of these statements is a causal effect of one pipeline stage, a calibration of the heuristic, a measured security-review performance, a claim of behavioral equivalence, or a safety certification.
 
 \paragraph{Implications for production migration contracts.}
-Enforcing \code{claimsBehavioralEquivalence = false} and \code{requiresHumanReview = true} establishes a fail-closed API contract between translation tooling and downstream engineering gates.
+Enforcing \mbox{\texttt{claimsBehavioralEquivalence = false}} and \mbox{\texttt{requiresHumanReview = true}} establishes a fail-closed API contract between translation tooling and downstream engineering gates.
 Consistent with Weisz et al.'s observation that engineers treat imperfect AI translations as reviewable drafts~\cite{weisz2021perfection}, heuristic scores such as \code{reviewConfidence} can serve as a review-triage signal but must never be promoted to proof of equivalence.
 Advancing from profile-scoped fixture agreement to production cutover requires an explicit API-surface contract defining ABI, locale, and out-of-scope boundaries, reinforced by differential fuzzing, customer-specific workload replay, and named human reviewer sign-off.
 
@@ -634,7 +628,7 @@ Bypassing structural validation and the engine-side compiler leaves COBOL confid
 The B3-v3 cap writes 50 on four compile rejections and leaves 90 on the two that compile and then fail.
 A static scan reports five CWE findings and stays silent on the command sinks and on the benign control.
 That scan, with the two-rater sheet, remains a bounded pilot.
-Cohen's \ckappa{} is 0.775 (decision) and 0.692 (trace).
+Cohen's~$\kappa$ is $0.775$ (decision) and $0.692$ (trace).
 Language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are in Section~\ref{sec:rater}; Pascal $S_{\mathrm{new}}$ stays \NR.
 
 \subsection{Reproducibility}
@@ -652,7 +646,7 @@ The command reads the frozen JSON only.
 It does not call a model and it does not rewrite the result files.
 It prints the per-language stratum rows for B0--B3, A1--A5, B3-v2, and B3-v3, including $1-C_{\mathrm{javac}}$, the paired count, $D_{\mathrm{io}}$, end-to-end matches, mean \code{reviewConfidence}, the descriptive loss, $n$, and the in-sample base-rate benchmark; the confidence-by-outcome counts and means; and the 15-fixture matrix.
 The loss uses $y_{\mathrm{agree}}=1$ on a normalized stdout match.
-With both reviewer columns filled, \code{npx --yes tsx@4.7.0 scripts/score-adjudication.ts} (from this study directory) reprints Cohen's \ckappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ from \code{results/l2-security/adjudication-sheet.md} and \code{adjudication-key.json}.
+With both reviewer columns filled, \code{npx --yes tsx@4.7.0 scripts/score-adjudication.ts} (from this study directory) reprints Cohen's~$\kappa$, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ from \code{results/l2-security/adjudication-sheet.md} and \code{adjudication-key.json}.
 
 The pre-registered protocol is \code{benchmarks/paper3-legacy-migration/PROTOCOL.md}, committed in \code{45bf3648} on 1~December 2026, before any translation arm.
 Departures recorded after that pin are part of the provenance.
@@ -682,7 +676,7 @@ Blinded packet & \code{a9250294} & Rubric, packets, and scorer \\
 B3-v2 & \code{4f324fc3} & Development-set arm, not pooled with B3 \\
 B3-v3 & \code{03838d25} & COBOL prompt follow-up \\
 Reviewer 1 & \code{e1da1c43} & Single-rater labels \\
-Reviewer 2 + score & this archive & Two-rater sheet, \code{adjudication-score.json}, key released after both columns \\
+Reviewer 2 + score & \code{a50b1b3d} & Two-rater sheet, \code{adjudication-score.json}, key released after both columns \\
 \bottomrule
 \end{tabular}
 \end{table}
