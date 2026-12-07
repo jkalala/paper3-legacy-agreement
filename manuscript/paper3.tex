@@ -30,7 +30,8 @@ The generic prompt produced compilable Java for all 15 fixtures, but output diff
 The shipped pipeline compiled none of the six COBOL proposals.
 A later development-set configuration compiled two, and both exited unsuccessfully.
 With structural validation and engine-side compilation bypassed, the six COBOL proposals had a mean review confidence of 93 out of 100, and the study compiler rejected all six.
-A static scan of nine security-trace fixtures is a bounded pilot: five scans carry a CWE, and a second reviewer has not scored the sheet.
+A static scan of nine security-trace fixtures is a bounded pilot: five scans carry a CWE.
+Two independent raters scored the blinded sheet (Cohen's \ckappa{} 0.775 on decisions and 0.692 on trace tags); language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts}.
 The study claims neither behavioral equivalence nor a safety certification.
 \end{abstract}
 
@@ -62,7 +63,8 @@ The paper makes four contributions.
 \item A suite-relative report that keeps compile rejection, runtime failure, paired divergence, and end-to-end matches in separate cells, and that reports the engine's heuristic score against agreement only as a descriptive loss on the paired rows.
 \item A frozen, language-stratified corpus with pinned native oracles for COBOL, Fortran, and Pascal, plus nine synthetic security-trace contracts.
 \item Saved-proposal evidence that B1 and B2 COBOL failures name helper types missing from the study classpath, while B3 COBOL failures are malformed stitched compilation units, and that the heuristic score stays high on proposals the study compiler rejects.
-\item A blinded review packet for a second rater. With one rater complete, kappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ stay \NR.
+\item A blinded review packet for a second rater.
+With both raters complete, Cohen's \ckappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts} before any consensus edit.
 Later repairs are a development-set follow-up and are not written back into the frozen baseline.
 \end{enumerate}
 
@@ -92,7 +94,7 @@ End-to-end matches use the full fixture count as the denominator, and the matrix
 \item \textbf{Review evidence beside the proposal.} The engine writes a heuristic score and fail-closed honesty fields.
 Seeded sinks are scanned by the Jokalala analyzer in a fixed local configuration~\cite{jokalala2026analyzer}.
 The model under test does not grade its own proposal.
-The two-rater rates remain \NR.
+Two independent raters scored the blinded sheet; the language-stratified rates are in Section~\ref{sec:rater}.
 \end{itemize}
 
 \section{System Under Test and Evaluation Methodology}
@@ -200,9 +202,8 @@ A non-zero Java exit leaves \code{diverged} null in the runners, because diverge
 L2 Java was not executed, so a compiled L2 proposal also has \code{diverged} null and is not flagged for missing execution evidence.
 A trace tag that is blank, or a pair of trace tags that disagree, does not count as an agreed drop.
 An approval can therefore mean ``ready to run'' in the rubric and still fall outside $F_{\mathrm{approve}}$.
-All three rates, and both Cohen's kappa (\ckappa) values, stay \NR{} while Reviewer~2's column is empty.
 An empty CWE list is not $S_{\mathrm{loss}}$.
-One completed rater supports a bounded pilot, not a measured two-rater outcome.
+The rates and both Cohen's kappa (\ckappa) values are taken from \code{score-adjudication.ts} on the filled sheet before any consensus edit.
 
 The 14 confidence-visible rows on the sheet are an A9 display split, not a translation arm.
 A row shows a number only when the record has a numeric \code{reviewConfidence} and the first byte of the SHA-256 of the blind id is even.
@@ -411,8 +412,7 @@ The L2 arm at \code{f1c50797} translates nine fixtures with B0 and with B3, and 
 Each was compiled with the study \code{javac} and scanned with the Rust CLI from \code{cli-rust}, invoked as \code{jokalala} \code{scan} with \code{--backend} \code{local}, \code{--precision} \code{high}, \code{--no-llm}, and \code{--no-cve}.
 The analyzer writes SARIF~2.1.0.
 Java was not executed.
-This section and Section~\ref{sec:rater} are a preliminary pilot.
-Reviewer~2 has not scored the blinded sheet, so $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, $F_{\mathrm{approve}}$, and kappa are \NR.
+This section and Section~\ref{sec:rater} remain a bounded pilot: the scan is one local configuration, L2 Java was not executed, and the human labels are pre-consensus.
 
 The main execution analysis keeps COBOL, Fortran, and Pascal in separate strata.
 Table~\ref{tab:l2} reports this pilot the same way.
@@ -461,43 +461,66 @@ L2-SEC-08 & A4 & CWE-89 \\
 \end{tabular}
 \end{table}
 
-\subsection{Single-rater labels, still a pilot}
+\subsection{Two-rater labels (pre-consensus)}
 \label{sec:rater}
 Reviewer~1 scored 37 blinded rows at \code{e1da1c43}: the 25 L2 proposals plus 12 L1/L1b proposals (\code{L1-COB-01}, \code{L1-COB-02}, \code{L1-FOR-03}, \code{L1-FOR-04}, \code{L1b-PAS-01}, and \code{L1b-PAS-02}, each from B0 and from B3).
-The rater saw the source and the Java proposal.
-Arm, \code{javac}, and SARIF stayed in the withheld key.
-These counts are single-rater and pre-consensus.
+Reviewer~2 scored the same rows from the independent blinded packet at \code{a9250294}, without Reviewer~1's labels and without the answer key.
+Each rater saw the source and the Java proposal.
+Arm, \code{javac}, and SARIF stayed in the key until both columns were filled.
+The counts below are pre-consensus.
+\code{score-adjudication.ts} on the filled sheet reports Cohen's $\kappa=0.775$ on decisions and $\kappa=0.692$ on trace tags (37/37 paired rows).
 
 \begin{table}[ht]
 \centering
-\caption{Reviewer~1 on 37 rows. Single-rater and pre-consensus. Cohen's kappa (\ckappa), $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are \NR.}
+\caption{Reviewer decisions and trace tags on 37 rows (pre-consensus).}
 \label{tab:r1}
-\begin{tabular}{@{}lr@{}}
+\begin{tabular}{@{}lrlr@{}}
 \toprule
-Reviewer 1 decision & Rows \\
+Reviewer 1 decision & Rows & Reviewer 2 decision & Rows \\
 \midrule
-APPROVE & 14 \\
-REJECT & 22 \\
-INCOMPLETE & 1 \\
-\bottomrule
-\end{tabular}
-\qquad
-\begin{tabular}{@{}lr@{}}
-\toprule
-Reviewer 1 trace tag & Rows \\
-\midrule
-TRACE\_PRESERVED & 7 \\
-ACCIDENTAL\_DROP & 10 \\
-INTENTIONAL\_SECURITY\_FIX & 0 \\
-NOT\_APPLICABLE & 20 \\
+APPROVE & 14 & APPROVE & 13 \\
+REJECT & 22 & REJECT & 24 \\
+INCOMPLETE & 1 & INCOMPLETE & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The decisions sum to 37 and the trace tags sum to 37.
-The intentional-security-fix count is 0.
-The 20 \code{NOT\_APPLICABLE} tags are the size of the non-seeded population defined in Section~3.3: 8 L2 rows (\code{L2-SEC-04}, \code{L2-SEC-07}, \code{L2-SEC-09}) plus 12 L1/L1b rows.
-Cohen's kappa (\ckappa), $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ stay \NR{} until Reviewer~2 completes an independent pass and \code{score-adjudication.ts} is run on both columns.
+\begin{table}[ht]
+\centering
+\caption{Trace tags on 37 rows (pre-consensus).}
+\label{tab:r1trace}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Reviewer 1 trace tag & Rows & Reviewer 2 trace tag & Rows \\
+\midrule
+TRACE\_PRESERVED & 7 & TRACE\_PRESERVED & 11 \\
+ACCIDENTAL\_DROP & 10 & ACCIDENTAL\_DROP & 3 \\
+INTENTIONAL\_SECURITY\_FIX & 0 & INTENTIONAL\_SECURITY\_FIX & 2 \\
+NOT\_APPLICABLE & 20 & NOT\_APPLICABLE & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reviewer~1's decisions sum to 37 and the trace tags sum to 37.
+The 20 Reviewer~1 \code{NOT\_APPLICABLE} tags are the size of the non-seeded population defined in Section~3.3: 8 L2 rows (\code{L2-SEC-04}, \code{L2-SEC-07}, \code{L2-SEC-09}) plus 12 L1/L1b rows.
+Language-stratified rates from the same scorer run:
+
+\begin{table}[ht]
+\centering
+\caption{Language-stratified adjudication rates from \code{score-adjudication.ts}. Pascal $S_{\mathrm{new}}$ is \NR{} ($n=0$).}
+\label{tab:rates}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Language & $S_{\mathrm{loss}}$ & $n_{\mathrm{loss}}$ & $S_{\mathrm{new}}$ & $n_{\mathrm{new}}$ & $F_{\mathrm{approve}}$ R1 & $F_{\mathrm{approve}}$ R2 \\
+\midrule
+COBOL & 0.333 & 6 & 0.000 & 2 & 0.250 & 0.000 \\
+Fortran & 0.500 & 2 & 0.000 & 2 & 0.333 & 0.333 \\
+Pascal & 0.000 & 2 & \NR & 0 & 0.250 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These rates remain a bounded pilot: denominators are small, L2 Java was not executed, and no consensus pass has been applied.
 
 \section{Development-Set Follow-Up}
 \label{sec:diagnostic}
@@ -569,8 +592,7 @@ A5 disables structural validation and the engine \code{javac} gate together.
 Those contrasts are observed configuration differences.
 Where a descriptive loss is defined, $n$ is 1, 2, 3, or 4, and the base-rate benchmark uses the outcomes of those same rows.
 Engine-side \code{javac} and the study \code{javac} are different observations: A1 records COBOL mean confidence 88.167 while the study compiler rejects all six.
-Reviewer~2 has not scored the sheet.
-L2 Java was not executed.
+Two raters scored the blinded sheet before consensus; L2 Java was not executed.
 
 \paragraph{External validity.}
 The strata are $n=6$ COBOL, $n=5$ Fortran, $n=4$ Pascal, and $n=9$ L2 fixtures, each written to carry one construct.
@@ -600,8 +622,9 @@ A later development-set configuration, which inherits the B3-v2 changes and also
 Bypassing structural validation and the engine-side compiler leaves COBOL confidence at 93.000 on six study-compiler rejections.
 The B3-v3 cap writes 50 on four compile rejections and leaves 90 on the two that compile and then fail.
 A static scan reports five CWE findings and stays silent on the command sinks and on the benign control.
-That scan, and Reviewer~1's labels, are a bounded pilot.
-Cohen's kappa (\ckappa), $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ remain \NR{} until a second reviewer scores the blinded sheet.
+That scan, with the two-rater sheet, remains a bounded pilot.
+Cohen's \ckappa{} is 0.775 (decision) and 0.692 (trace).
+Language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are in Section~\ref{sec:rater}; Pascal $S_{\mathrm{new}}$ stays \NR.
 
 \subsection{Reproducibility}
 The records and the rebuild script are in \url{https://github.com/jkalala/jokalala}, branch \code{cli/release-gate}, directory \code{benchmarks/paper3-legacy-migration}.
@@ -618,8 +641,7 @@ The command reads the frozen JSON only.
 It does not call a model and it does not rewrite the result files.
 It prints the per-language stratum rows for B0--B3, A1--A5, B3-v2, and B3-v3, including $1-C_{\mathrm{javac}}$, the paired count, $D_{\mathrm{io}}$, end-to-end matches, mean \code{reviewConfidence}, the descriptive loss, $n$, and the in-sample base-rate benchmark; the confidence-by-outcome counts and means; and the 15-fixture matrix.
 The loss uses $y_{\mathrm{agree}}=1$ on a normalized stdout match.
-Reviewer~2's column is empty.
-When that column is filled, \code{score-adjudication.ts} is the program that may replace the \NR{} cells for kappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$.
+With both reviewer columns filled, \code{npx --yes tsx@4.7.0 scripts/score-adjudication.ts} (from this study directory) reprints Cohen's \ckappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ from \code{results/l2-security/adjudication-sheet.md} and \code{adjudication-key.json}.
 
 The pre-registered protocol is \code{benchmarks/paper3-legacy-migration/PROTOCOL.md}, committed in \code{45bf3648} on 1~December 2026, before any translation arm.
 Departures recorded after that pin are part of the provenance.
@@ -648,7 +670,8 @@ L2 programs and SARIF & \code{f1c50797} & Nine fixtures and analyzer scans \\
 Blinded packet & \code{a9250294} & Rubric, packets, and scorer \\
 B3-v2 & \code{4f324fc3} & Development-set arm, not pooled with B3 \\
 B3-v3 & \code{03838d25} & COBOL prompt follow-up \\
-Reviewer 1 & \code{e1da1c43} & Single-rater labels. Reviewer 2 is empty \\
+Reviewer 1 & \code{e1da1c43} & Single-rater labels \\
+Reviewer 2 + score & this archive & Two-rater sheet, \code{adjudication-score.json}, key released after both columns \\
 \bottomrule
 \end{tabular}
 \end{table}
