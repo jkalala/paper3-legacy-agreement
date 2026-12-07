@@ -84,7 +84,13 @@ UniTrans builds tests with the help of a model, executes them, and repairs from 
 Both are validation loops for languages that already have tests.
 A dropped command sink or a credential that disappeared because the proposal was stubbed is not settled by an input/output example that never reaches the sink.
 
-What this case study adds is the combination of those legacy constructs, pinned native oracles, and proposal-level review evidence.
+Bhutani et al.\ evaluate Java-to-Python translations produced by ChatGPT~4.1 and DeepSeek~R1 using SonarQube static software quality metrics---maintainability, technical debt, cyclomatic complexity, and code smells---without compiling or executing the translated code~\cite{bhutani2025sonarqube}.
+While static maintainability metrics capture stylistic conciseness, our study shows that syntactically clean proposals can fail to compile, exit non-zero, or silently corrupt arithmetic and byte order when executed against native oracles.
+
+From a human-centered perspective, Weisz et al.\ show through scenario-based design interviews with 11 software engineers that developers accept imperfect neural code translations as reviewable starting drafts when interfaces highlight low-confidence regions and surface alternate translations, rather than claiming full automation~\cite{weisz2021perfection}.
+Our case study complements their qualitative UX findings with an empirical, compiler-and-oracle-gated evaluation showing that heuristic confidence scores remain high even on proposals that fail to compile or silently corrupt output, reinforcing why proposals require structured outcome separation and mandatory human sign-off.
+
+What this case study adds is the combination of legacy procedural constructs (COBOL, Fortran, and Pascal), pinned native oracles, and proposal-level review evidence.
 \begin{itemize}
 \item \textbf{Pinned native oracles.} Every L1 and L1b stdout comes from GnuCOBOL~3.2.0, gfortran~16.2.0, or Free Pascal~3.2.2, captured before any model call.
 \item \textbf{Fixture-level outcomes.} $1-C_{\mathrm{javac}}$ counts compiler rejections.
@@ -583,6 +589,11 @@ A5 bypasses structural validation and the engine-side compiler, records mean con
 B3-v3's failure cap writes 50 on four compile rejections, while the two proposals that compiled keep 90 and then exit non-zero.
 The matrix shows the same boundary: those two COBOL fixtures leave the compile-rejection column and do not enter a clean match, and Fortran's end-to-end count stays 2/5.
 None of these statements is a causal effect of one pipeline stage, a calibration of the heuristic, a measured security-review performance, a claim of behavioral equivalence, or a safety certification.
+
+\paragraph{Implications for production migration contracts.}
+Enforcing \code{claimsBehavioralEquivalence = false} and \code{requiresHumanReview = true} establishes a fail-closed API contract between translation tooling and downstream engineering gates.
+Consistent with Weisz et al.'s observation that engineers treat imperfect AI translations as reviewable drafts~\cite{weisz2021perfection}, heuristic scores such as \code{reviewConfidence} can serve as a review-triage signal but must never be promoted to proof of equivalence.
+Advancing from profile-scoped fixture agreement to production cutover requires an explicit API-surface contract defining ABI, locale, and out-of-scope boundaries, reinforced by differential fuzzing, customer-specific workload replay, and named human reviewer sign-off.
 
 \paragraph{Internal validity.}
 B0--B2 use temperature~0.
